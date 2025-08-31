@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Profile- Khaira putri</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --lilac-light: #e6e6fa;
+            --lilac-medium: #c8a2c8;
+            --lilac-dark: #8a2be2;
+            --lilac-gradient: linear-gradient(45deg, #e6e6fa, #c8a2c8, #8a2be2);
+            --text-dark: #333;
+            --text-light: #f4f4f4;
+            --bg-body: #f4f4f9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.5;
+            color: var(--text-dark);
+            background-color: var(--bg-body);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navbar */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(50px);
+            z-index: 1000;
+            transition: all 0.5s ease;
+            box-shadow:  300px 3000px rgba(0, 0, 0, 0.05);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10rem 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--lilac-dark);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--lilac-dark);
+        }
+
+        /* Hero Section */
+        #hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 100vh;
+            background: var(--lilac-gradient);
+            color: var(--text-light);
+            padding-top: 60px; /* Jarak untuk header */
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 100%;
+            object-fit: cover;
+            border: 8px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+        }
+        
+        .hero-content h2 {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            font-style: italic;
+            opacity: 0.8;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: var(--lilac-dark);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Sections umum */
+        section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -10px;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--lilac-dark);
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        #about-me .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .skill-badge {
+            display: inline-block;
+            padding: 8px 15px;
+            background: var(--lilac-light);
+            color: var(--lilac-dark);
+            border-radius: 20px;
+            font-weight: 500;
+            transition: transform 0.2s ease;
+        }
+        
+        .skill-badge:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Contact Section */
+        #contact {
+            background: var(--lilac-light);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .contact-item {
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-dark);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item:hover {
+            color: var(--lilac-dark);
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--lilac-dark);
+        }
+
+        /* Font Awesome for social icons */
+        @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css');
+
+        /* Footer */
+        .footer {
+            background: var(--text-dark);
+            color: var(--text-light);
+            text-align: center;
+            padding: 1.5rem 0;
+            font-size: 0.9rem;
+        }
+
+        /* Responsiveness */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                margin-top: 1rem;
+                justify-content: center;
+            }
+
+            .nav-links li {
+                margin: 0 0.75rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content h2 {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <nav class="navbar container">
+            <a href="#" class="logo">Khaira Company</a>
+            <ul class="nav-links">
+                <li><a href="#about-me">Tentang</a></li>
+                <li><a href="#about-me">Keahlian</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+<br>
+<br>
+<br>
+    <section id="hero">
+        <div class="hero-content">
+            <img src="https://lh3.googleusercontent.com/pw/AP1GczMke7rhZmljRYPooiunCUSMnGV8RGUR_Un6T9yUzPfIg0zGQTyji7i_QJszycCjTGd0HOx2JAzZ8XtdPuF1siPUNeJZXKUN1_EuWnFzhQmQ2D0eNPGxDE8BV6mor2zFNmiKTmoz1SDR6UHeFmud8zs=w720-h542-s-no-gm?authuser=0" alt="FotoGoogle photo " class="profile-img">
+            <h1>Khaira Putri</h1>
+            <h2>Pelajar yang mempelajari Front-End Developer</h2>
+            <p class="tagline">Menciptakan pengalaman digital yang intuitif dan memukau.</p>
+            <a href="#about-me" class="cta-button">Lihat keahlian Saya</a>
+        </div>
+    </section>
+
+    <section id="about-me">
+        <div class="container">
+            <h2 class="section-title">Tentang Saya & Keahlian</h2>
+            <div class="about-content">
+                <p>
+                    Halo! Nama saya Khaira putri,Saya adalah seorang pelajar yang memiliki ketertarikan pada dunia teknologi dan desain. Dengan semangat belajar yang tinggi, saya terus mengembangkan keterampilan dalam bidang web development atau desain grafis.Serta terus belajar dan mengeksplorasi teknologi baru untuk mengasah keahlian saya.
+                </p>
+                <div class="skills-list">
+                    <span class="skill-badge">HTML</span>
+                    <span class="skill-badge">CSS</span>
+                    <span class="skill-badge">Desain Grafis</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Hubungi Saya</h2>
+            <div class="contact-info">
+                <a href="mailto:khaiputtch@gmail.com" class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>khaiputtch@gmail.com</span>
+                </a>
+                <a href="https://wa.me/629512131537" target="_blank" class="contact-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>+62 9512131537</span>
+                </a>
+                <a href="https://www.instagram.com/alwaysppuutt" target="_blank" class="contact-item">
+                    <i class="fab fa-instagram"></i>
+                    <span>@alwaysppuutt</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Khaiput. Dibuat dengan senang hati.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
